@@ -1,0 +1,29 @@
+{
+  "app": {
+    "name": "Internal Portal",
+    "description": "Government services hub"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "services": "Services",
+    "myRequests": "My Requests",
+    "pendingApprovals": "Pending Approvals",
+    "leaveBalance": "Leave Balance"
+  },
+  "locale": {
+    "switchTo": "العربية",
+    "switchLabel": "Switch language to Arabic"
+  },
+  "catalog": {
+    "title": "Services",
+    "subtitle": "Choose a service to start a request.",
+    "empty": "No services are available for your role yet.",
+    "open": "Start request",
+    "services": {
+      "LEAVE_REQUEST": {
+        "name": "Leave Request",
+        "summary": "Request annual, sick, emergency, or unpaid leave."
+      }
+    }
+  }
+}
