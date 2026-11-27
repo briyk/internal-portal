@@ -52,4 +52,5 @@ pnpm e2e
 5. Squash-merge. The branch is deleted automatically.
 
 Dependabot opens grouped update pull requests every Monday. Patch and minor
-updates merge automatically once CI passes; major updates wait for review.
+updates are merged by the `dependabot-merge` CI job, which runs only after the
+`api` and `web` jobs pass. Major updates wait for review.
