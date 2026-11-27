@@ -41,3 +41,15 @@ pnpm build
 pnpm exec playwright install chromium
 pnpm e2e
 ```
+
+## Branch and pull request flow
+`main` is protected: no direct pushes. Every change goes through a pull request.
+
+1. Branch from `main`: `feat/...`, `fix/...`, `chore/...`, `ci/...`, `docs/...`.
+2. Commit with Conventional Commits and push the branch.
+3. Open a pull request. The title must also follow Conventional Commits.
+4. CI runs the `api` and `web` jobs. Both must pass before merging.
+5. Squash-merge. The branch is deleted automatically.
+
+Dependabot opens grouped update pull requests every Monday. Patch and minor
+updates merge automatically once CI passes; major updates wait for review.
