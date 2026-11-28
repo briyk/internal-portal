@@ -1,8 +1,3 @@
 export const navigationItems = [
-  { key: "services", href: "/" },
-  { key: "myRequests", href: "/requests" },
-  { key: "pendingApprovals", href: "/approvals" },
-  { key: "leaveBalance", href: "/leave-balance" },
+  { key: "services", href: "/", icon: "grid" },
 ] as const;
-
-export type NavigationKey = (typeof navigationItems)[number]["key"];

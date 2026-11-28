@@ -1,0 +1,218 @@
+openapi: 3.1.0
+info:
+  title: Internal Portal API
+  version: 0.1.0
+  description: Contract for the Internal Portal. Extended one slice at a time.
+servers:
+  - url: /api/v1
+tags:
+  - name: auth
+  - name: catalog
+security:
+  - sessionCookie: []
+paths:
+  /auth/login:
+    post:
+      tags: [auth]
+      operationId: login
+      summary: Start a session with a username and password
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginRequest"
+      responses:
+        "200":
+          description: Session started. The session cookie is set.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+  /auth/logout:
+    post:
+      tags: [auth]
+      operationId: logout
+      summary: End the current session
+      responses:
+        "204":
+          description: Session ended.
+  /me:
+    get:
+      tags: [auth]
+      operationId: getCurrentUser
+      summary: The signed-in user
+      responses:
+        "200":
+          description: The signed-in user.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          $ref: "#/components/responses/Problem"
+  /services:
+    get:
+      tags: [catalog]
+      operationId: listServices
+      summary: Services the signed-in user is permitted to see
+      parameters:
+        - name: q
+          in: query
+          description: Matches the service, category, or department name in either language.
+          schema:
+            type: string
+            maxLength: 100
+        - name: category
+          in: query
+          description: A service category code.
+          schema:
+            type: string
+            maxLength: 50
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: size
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 200
+            default: 50
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [category, name, -name]
+            default: category
+      responses:
+        "200":
+          description: One page of the services visible to the user's roles.
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ServicePage"
+        "400":
+          $ref: "#/components/responses/Problem"
+        "401":
+          $ref: "#/components/responses/Problem"
+        "403":
+          $ref: "#/components/responses/Problem"
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: portal_session
+  responses:
+    Problem:
+      description: RFC 7807 problem with a stable code.
+      content:
+        application/problem+json:
+          schema:
+            $ref: "#/components/schemas/Problem"
+  schemas:
+    LocalizedText:
+      type: object
+      required: [ar, en]
+      properties:
+        ar:
+          type: string
+        en:
+          type: string
+    Role:
+      type: string
+      enum: [EMPLOYEE, MANAGER, HR_OFFICER, ADMINISTRATOR]
+    LoginRequest:
+      type: object
+      required: [username, password]
+      properties:
+        username:
+          type: string
+          minLength: 1
+          maxLength: 100
+        password:
+          type: string
+          minLength: 1
+          maxLength: 200
+    User:
+      type: object
+      required: [id, username, displayName, jobTitle, roles]
+      properties:
+        id:
+          type: string
+          format: uuid
+        username:
+          type: string
+        displayName:
+          $ref: "#/components/schemas/LocalizedText"
+        jobTitle:
+          $ref: "#/components/schemas/LocalizedText"
+        roles:
+          type: array
+          items:
+            $ref: "#/components/schemas/Role"
+    ServiceCategory:
+      type: object
+      required: [code, name]
+      properties:
+        code:
+          type: string
+        name:
+          $ref: "#/components/schemas/LocalizedText"
+    Service:
+      type: object
+      required: [code, name, category, ownerDepartment, available]
+      properties:
+        code:
+          type: string
+        name:
+          $ref: "#/components/schemas/LocalizedText"
+        category:
+          $ref: "#/components/schemas/ServiceCategory"
+        ownerDepartment:
+          $ref: "#/components/schemas/LocalizedText"
+        available:
+          type: boolean
+          description: False when the service is listed but cannot be started yet.
+    ServicePage:
+      type: object
+      required: [items, page, size, totalItems, totalPages]
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Service"
+        page:
+          type: integer
+        size:
+          type: integer
+        totalItems:
+          type: integer
+        totalPages:
+          type: integer
+    ProblemCode:
+      type: string
+      enum: [VALIDATION_FAILED, INVALID_CREDENTIALS, UNAUTHENTICATED, FORBIDDEN]
+    Problem:
+      type: object
+      required: [type, title, status, code]
+      properties:
+        type:
+          type: string
+        title:
+          type: string
+        status:
+          type: integer
+        code:
+          $ref: "#/components/schemas/ProblemCode"
+        detail:
+          type: string

@@ -26,6 +26,12 @@
   --color-brand-pressed: #6c4527;
   --color-brand-ink: #ffffff;
   --color-highlight: #f9f7ed;
+  --color-night: #232528;
+  --color-night-deep: #1b1d1f;
+  --color-night-line: #3a3d42;
+  --color-on-night: #ffffff;
+  --color-on-night-muted: #e1e3e5;
+  --color-on-night-subtle: #c3c6cb;
 
   --color-success: #2f6f3e;
   --color-success-surface: #e7f4ea;
@@ -41,6 +47,18 @@
     sans-serif;
   --font-latin: "Inter Variable", "Segoe UI", Arial, sans-serif;
 
+  --text-hero: 2.5rem;
+  --text-hero--line-height: 1.45;
+  --text-hero--font-weight: 700;
+  --text-display: 2.375rem;
+  --text-display--line-height: 1.4;
+  --text-display--font-weight: 700;
+  --text-title: 1.625rem;
+  --text-title--line-height: 1.4;
+  --text-title--font-weight: 700;
+  --text-stat: 1.875rem;
+  --text-stat--line-height: 1.2;
+  --text-stat--font-weight: 700;
   --text-h1: 1.875rem;
   --text-h1--line-height: 1.4;
   --text-h1--font-weight: 700;
@@ -52,18 +70,26 @@
   --text-label: 0.8125rem;
   --text-label--font-weight: 600;
   --text-caption: 0.75rem;
+  --text-micro: 0.6875rem;
 
   --radius-tag: 6px;
   --radius-control: 10px;
   --radius-item: 12px;
   --radius-card: 16px;
+  --radius-group: 20px;
+  --radius-panel: 24px;
   --radius-pill: 999px;
 
   --spacing-sidebar: 16rem;
-  --spacing-sidebar-collapsed: 4.5rem;
-  --spacing-header: 3.5rem;
+  --spacing-sidebar-collapsed: 4.25rem;
+  --spacing-field: 3rem;
+  --spacing-search: 3.5rem;
   --spacing-target: 2.75rem;
   --container-content: 110rem;
+  --container-login-card: 27.5rem;
+  --spacing-login-aside: 32rem;
+  --spacing-login-main: 30rem;
+  --spacing-category-filter: 16rem;
 }
 
 body {
@@ -81,4 +107,18 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-brand);
   outline-offset: 2px;
+}
+
+.hero-pattern {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      color-mix(in srgb, var(--color-gold-400) 16%, transparent) 0 1px,
+      transparent 1px 36px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      color-mix(in srgb, var(--color-gold-400) 16%, transparent) 0 1px,
+      transparent 1px 36px
+    );
 }

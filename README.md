@@ -6,6 +6,7 @@ Bilingual (Arabic/English) government services hub.
 |---|---|
 | `apps/api` | Spring Boot backend (Java 21, Gradle) |
 | `apps/web` | Next.js frontend (TypeScript, pnpm) |
+| `api-contract` | OpenAPI contract, the source of the frontend's API types |
 | `.claude/agents` | Agent team role definitions |
 | `docker-compose.yml` | PostgreSQL for local development |
 
@@ -54,3 +55,22 @@ pnpm e2e
 Dependabot opens grouped update pull requests every Monday. Patch and minor
 updates are merged by the `dependabot-merge` CI job, which runs only after the
 `api` and `web` jobs pass. Major updates wait for review.
+
+## API contract and mock API
+`api-contract/openapi.yaml` is the contract. After changing it, run
+`pnpm api:generate` in `apps/web`; CI fails if the generated types are stale.
+
+Until the backend implements the contract, the web app serves it itself from
+an in-memory mock under `/api/v1`. The mock is on in `pnpm dev`, and in a
+production build only when `PORTAL_ENABLE_MOCK_API=true`. Setting
+`PORTAL_API_URL` at build time proxies `/api/v1` to a real backend instead.
+
+Mock users, all with the development password `portal`:
+
+| Username | Roles |
+|---|---|
+| `a.almansoori` | Employee |
+| `s.alkaabi` | Employee, Manager |
+| `n.alali` | Employee, HR Officer |
+| `admin` | Administrator |
+| `k.visitor` | none |

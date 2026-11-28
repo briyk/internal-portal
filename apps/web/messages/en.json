@@ -1,29 +1,91 @@
 {
   "app": {
     "name": "Internal Portal",
-    "description": "Government services hub"
+    "latinName": "Internal Services Hub",
+    "description": "Government services hub",
+    "logoLabel": "Organization logo (placeholder)"
+  },
+  "common": {
+    "skipToContent": "Skip to main content",
+    "loading": "Loading…",
+    "error": {
+      "title": "Something went wrong",
+      "hint": "The service could not be reached. Try again shortly.",
+      "retry": "Try again"
+    }
   },
   "nav": {
     "label": "Main navigation",
-    "services": "Services",
-    "myRequests": "My Requests",
-    "pendingApprovals": "Pending Approvals",
-    "leaveBalance": "Leave Balance"
+    "toggle": "Show or collapse the side menu",
+    "myServices": "My services",
+    "services": "Service Catalog"
   },
   "locale": {
-    "switchTo": "العربية",
-    "switchLabel": "Switch language to Arabic"
+    "switchTo": "ع",
+    "switchLabel": "العربية"
+  },
+  "auth": {
+    "signOut": "Sign out",
+    "signOutFailed": "Sign-out failed. Try again."
+  },
+  "login": {
+    "title": "Sign in",
+    "subtitle": "Use your organization account.",
+    "username": "Username",
+    "usernamePlaceholder": "Example: first.last",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in…",
+    "copyright": "© {year} All rights reserved",
+    "errors": {
+      "REQUIRED": "Enter your username and password.",
+      "VALIDATION_FAILED": "Check your username and password and try again.",
+      "INVALID_CREDENTIALS": "The username or password is incorrect.",
+      "UNEXPECTED": "Sign-in is unavailable right now. Try again shortly."
+    },
+    "aside": {
+      "label": "About the portal",
+      "eyebrow": "The unified employee services platform",
+      "headline": "All your work services in one place, no paper and no waiting",
+      "body": "Submit requests, follow approvals, and check your balances from any device, securely and in line with digital government standards.",
+      "notice": "For official use only. All activity is recorded under the information security policy.",
+      "highlights": {
+        "availability": {
+          "value": "24/7",
+          "label": "Always available"
+        },
+        "languages": {
+          "value": "AR / EN",
+          "label": "Bilingual"
+        }
+      }
+    }
   },
   "catalog": {
-    "title": "Services",
-    "subtitle": "Choose a service to start a request.",
-    "empty": "No services are available for your role yet.",
-    "open": "Start request",
-    "services": {
-      "LEAVE_REQUEST": {
-        "name": "Leave Request",
-        "summary": "Request annual, sick, emergency, or unpaid leave."
-      }
+    "title": "Service Catalog",
+    "headline": "All your internal services in one place",
+    "subtitle": "Choose the service you need and we will guide you step by step to approval.",
+    "searchLabel": "Search by service name or owning department",
+    "searchPlaceholder": "Example: leave, salary certificate, room booking…",
+    "stats": {
+      "total": "Internal services",
+      "categories": "Service categories",
+      "available": "Available now"
+    },
+    "categoriesLabel": "Service categories",
+    "categories": "Categories",
+    "allCategories": "All",
+    "showing": "Showing {count, plural, one {# service} other {# services}}",
+    "available": "Available",
+    "comingSoon": "Coming soon",
+    "noAccess": {
+      "title": "No services are available for your role yet",
+      "hint": "Contact your administrator if you expected to see services here."
+    },
+    "empty": {
+      "title": "No matching services",
+      "hint": "Try another search term or choose a different category.",
+      "reset": "Show all services"
     }
   }
 }
