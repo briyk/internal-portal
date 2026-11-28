@@ -23,7 +23,7 @@ export function SidebarNavigation() {
                 href={href}
                 title={label}
                 aria-current={isActive ? "page" : undefined}
-                className={`flex h-10 items-center gap-3 rounded-md px-3 text-sm font-medium ${
+                className={`flex h-target items-center gap-3 rounded-control px-3 text-sm font-medium ${
                   isActive
                     ? "bg-brand text-brand-ink"
                     : "text-ink-muted hover:bg-canvas hover:text-ink"

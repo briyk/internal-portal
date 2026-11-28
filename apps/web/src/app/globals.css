@@ -1,22 +1,68 @@
 @import "tailwindcss";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/noto-kufi-arabic";
 
 @theme {
   --breakpoint-3xl: 120rem;
 
+  --color-gold-50: #f9f7ed;
+  --color-gold-100: #f2eccf;
+  --color-gold-200: #e6d7a2;
+  --color-gold-300: #d7bc6d;
+  --color-gold-400: #cba344;
+  --color-gold-500: #b68a35;
+  --color-gold-600: #92722a;
+  --color-gold-700: #7c5e24;
+  --color-gold-800: #6c4527;
+  --color-gold-900: #5d3b26;
+
   --color-surface: #ffffff;
-  --color-canvas: #f5f6f8;
-  --color-border: #dfe3e8;
-  --color-ink: #16202b;
-  --color-ink-muted: #5b6876;
-  --color-brand: #0b5d4b;
+  --color-canvas: #f7f7f7;
+  --color-border: #e1e3e5;
+  --color-border-field: #c3c6cb;
+  --color-ink: #232528;
+  --color-ink-muted: #545961;
+  --color-brand: #7c5e24;
+  --color-brand-pressed: #6c4527;
   --color-brand-ink: #ffffff;
+  --color-highlight: #f9f7ed;
+
+  --color-success: #2f6f3e;
+  --color-success-surface: #e7f4ea;
+  --color-pending: #8a5a00;
+  --color-pending-surface: #fff4d6;
+  --color-danger: #b42318;
+  --color-danger-surface: #fdecea;
+  --color-progress: #1d4ed8;
+  --color-progress-surface: #e8f0fe;
 
   --font-sans:
-    "Segoe UI", Tahoma, "Noto Sans Arabic", "Noto Sans", Arial, sans-serif;
+    "Noto Kufi Arabic Variable", "Inter Variable", "Segoe UI", Tahoma,
+    sans-serif;
+  --font-latin: "Inter Variable", "Segoe UI", Arial, sans-serif;
+
+  --text-h1: 1.875rem;
+  --text-h1--line-height: 1.4;
+  --text-h1--font-weight: 700;
+  --text-h2: 1.125rem;
+  --text-h2--line-height: 1.5;
+  --text-h2--font-weight: 700;
+  --text-body: 0.9375rem;
+  --text-body--line-height: 1.7;
+  --text-label: 0.8125rem;
+  --text-label--font-weight: 600;
+  --text-caption: 0.75rem;
+
+  --radius-tag: 6px;
+  --radius-control: 10px;
+  --radius-item: 12px;
+  --radius-card: 16px;
+  --radius-pill: 999px;
 
   --spacing-sidebar: 16rem;
   --spacing-sidebar-collapsed: 4.5rem;
   --spacing-header: 3.5rem;
+  --spacing-target: 2.75rem;
   --container-content: 110rem;
 }
 
@@ -24,6 +70,12 @@ body {
   background: var(--color-canvas);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--text-body--line-height);
+}
+
+:lang(en) {
+  font-family: var(--font-latin);
 }
 
 :focus-visible {

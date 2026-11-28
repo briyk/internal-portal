@@ -15,7 +15,7 @@ export function LocaleSwitcher() {
       locale={target}
       lang={target}
       aria-label={t("switchLabel")}
-      className="rounded-md border border-border px-3 py-1.5 text-sm font-medium text-ink hover:bg-canvas"
+      className="flex h-target items-center rounded-control border border-border-field px-4 text-sm font-medium text-ink hover:bg-canvas"
     >
       {t("switchTo")}
     </Link>
