@@ -6,7 +6,7 @@ export function ServiceCatalog() {
 
   return (
     <section aria-labelledby="catalog-title">
-      <h1 id="catalog-title" className="text-2xl font-semibold">
+      <h1 id="catalog-title" className="text-h1">
         {t("title")}
       </h1>
       <p className="mt-1 text-ink-muted">{t("subtitle")}</p>
@@ -21,11 +21,9 @@ export function ServiceCatalog() {
             <li
               key={code}
               data-testid={`service-${code}`}
-              className="flex flex-col rounded-lg border border-border bg-surface p-5"
+              className="flex flex-col rounded-card border border-border bg-surface p-6"
             >
-              <h2 className="text-base font-semibold">
-                {t(`services.${code}.name`)}
-              </h2>
+              <h2 className="text-h2">{t(`services.${code}.name`)}</h2>
               <p className="mt-2 flex-1 text-sm text-ink-muted">
                 {t(`services.${code}.summary`)}
               </p>
